@@ -1,0 +1,129 @@
+<!-- Сюда решил вынести целиком всю таблицу с user и создание нового пользователя -->
+
+<!-- templates/fragments/tabs.html -->
+<div th:fragment="tabs(users, allRoles, csrf)"
+     class="container my-5">
+
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="users-tab" data-bs-toggle="tab"
+                    data-bs-target="#users" type="button" role="tab">
+                Users
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="new-user-tab" data-bs-toggle="tab"
+                    data-bs-target="#new-user" type="button" role="tab">
+                New user
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content mt-3" id="myTabContent">
+        <!-- Таблица пользователей (пустая) -->
+        <div class="tab-pane fade show active" id="users" role="tabpanel">
+            <h2 class="mb-3">Users</h2>
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>First name</th>
+                    <th>Last name</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+                </thead>
+                <tbody id="users-table-body">
+                <!--теперь thymeleaf не обрабатывает данные для таблицы, пришедшие из формы,
+                это будет делать js -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Создание нового пользователя -->
+        <div
+                class="tab-pane fade"
+                id="new-user"
+                role="tabpanel"
+                aria-labelledby="new-user-tab">
+            <h3 class="mb-3">Create new user</h3>
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-4">
+
+                        <form id="create-user-form" name="formAuth" class="needs-validation">
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-bold text-center w-100">First
+                                    name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                                <div class="invalid-feedback">
+                                    Set user first name
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="lastName" class="form-label fw-bold text-center w-100">Last
+                                    name</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName"
+                                       required>
+                                <div class="invalid-feedback">
+                                    Set user lastname
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email"
+                                       class="form-label fw-bold text-center w-100">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                                <div class="invalid-feedback">
+                                    Set user email
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="age" class="form-label fw-bold text-center w-100">Age</label>
+                                <input type="number" class="form-control" id="age" name="age" required>
+                                <div class="invalid-feedback">
+                                    Set user age
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password"
+                                       class="form-label fw-bold text-center w-100">Password</label>
+                                <input type="text" class="form-control" id="password" name="password"
+                                       required>
+                                <div class="invalid-feedback">
+                                    Set user password
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-center w-100">Roles</label>
+                                <select multiple class="form-select" id="roles-select" size="2">
+                                    <!-- раньше (в задаче 3-1-3) сюда приходили роли и с помощью thymeleaf
+                                     их брали, чтобы показать в форме, теперь это
+                                     будет делать js, а здесь не будет ничего-->
+                                </select>
+                            </div>
+
+                            <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary">Add new user</button>
+                            </div>
+
+                            <!-- Сообщение об ошибке -->
+                            <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                                Invalid data, please try again
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

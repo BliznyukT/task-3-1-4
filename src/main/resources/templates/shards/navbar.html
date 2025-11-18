@@ -1,0 +1,16 @@
+<!-- templates/fragments/navbar.html -->
+<nav th:fragment="navbar(user, csrf)" class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <span id="nav-email">email</span>
+            <small class="text-light-emphasis">
+                with roles: <span id="nav-roles">roles</span>
+            </small>
+        </a>
+
+        <form action="/logout" method="post">
+            <input type="hidden" id="csrf-token" name="_csrf" th:value="${csrf.token}">
+            <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+        </form>
+    </div>
+</nav>
